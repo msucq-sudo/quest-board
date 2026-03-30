@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quest Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-home">
+  <div class="page-shell page-shell--wide">
+    <header class="topbar topbar--overlay">
+      <div>
+        <p class="eyebrow">Personal Growth Guild</p>
+        <h1>Quest Board</h1>
+      </div>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a class="nav-link nav-link--current" href="./index.html">クエストボード</a>
+        <a class="nav-link" href="./archive.html">達成済みページ</a>
+      </nav>
+    </header>
+
+    <section class="quest-board quest-board--hero" aria-labelledby="quest-board-title">
+      <div class="quest-board__overlay quest-board__overlay--hero">
+        <div class="quest-board__hero-copy">
+          <p class="panel-kicker">Active Quests</p>
+          <h2 id="quest-board-title">Guild Bulletin</h2>
+          <p class="quest-board__hero-text">
+            今日の自己投資をクエストとして貼り、終えたら自分の手で剥がす。
+            いま向き合う挑戦を、最初に開いた瞬間から一面で見渡せます。
+          </p>
+        </div>
+        <div id="active-quests" class="quest-grid quest-grid--wide quest-grid--hero" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <main class="home-sections">
+      <section class="panel panel--form" aria-labelledby="quest-form-title">
+        <div class="panel__header">
+          <p class="panel-kicker">Forge New Quest</p>
+          <h2 id="quest-form-title">クエストを作成する</h2>
+        </div>
+        <form id="quest-form" class="quest-form">
+          <label class="field">
+            <span class="field__label">タイトル</span>
+            <input id="quest-title" name="title" type="text" maxlength="60" placeholder="例: 毎日30分読書する" required>
+          </label>
+          <label class="field">
+            <span class="field__label">説明</span>
+            <textarea id="quest-description" name="description" rows="4" maxlength="180" placeholder="内容や達成条件を書いておくと続けやすい"></textarea>
+          </label>
+          <label class="field">
+            <span class="field__label">期限</span>
+            <input id="quest-due-date" name="dueDate" type="date">
+          </label>
+          <button type="submit" class="action-button">クエストを貼る</button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <div class="sharing-note">
+          <p class="sharing-note__title">公開サイトについて</p>
+          <p class="sharing-note__text">
+            このサイトのデータは、開いた人それぞれのブラウザ内に保存されます。
+            ログイン共有や端末間同期はなく、進捗は自分の端末ごとに管理されます。
+          </p>
+        </div>
+      </section>
+
+      <section class="player-panel player-panel--home" aria-labelledby="player-panel-title">
+        <div class="player-panel__header">
+          <p class="panel-kicker">Adventurer Profile</p>
+          <h2 id="player-panel-title">冒険者ステータス</h2>
+        </div>
+        <div class="player-panel__body">
+          <div class="avatar-frame">
+            <img id="avatar-image" alt="現在の称号に対応するアバター" class="avatar-frame__image">
+          </div>
+          <div class="player-stats">
+            <div class="stat-grid">
+              <article class="stat-card">
+                <span class="stat-card__label">Level</span>
+                <strong id="player-level" class="stat-card__value">1</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-card__label">Completed</span>
+                <strong id="completed-count" class="stat-card__value">0</strong>
+              </article>
+            </div>
+            <article class="title-card">
+              <span class="title-card__label">Current Title</span>
+              <strong id="current-title" class="title-card__value">見習い冒険者</strong>
+              <p id="next-title-hint" class="title-card__hint">次の称号まであと3件</p>
+            </article>
+            <div class="progress">
+              <div class="progress__meta">
+                <span>次のレベルまで</span>
+                <span id="progress-text">0 / 3 quests</span>
+              </div>
+              <div class="progress__track" aria-hidden="true">
+                <div id="progress-bar" class="progress__fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="active-quest-template">
+    <article class="quest-card">
+      <span class="quest-card__pin" aria-hidden="true"></span>
+      <div class="quest-card__content">
+        <div class="quest-card__meta">
+          <span class="quest-card__label">Quest</span>
+          <time class="quest-card__date"></time>
+        </div>
+        <h3 class="quest-card__title"></h3>
+        <p class="quest-card__description"></p>
+      </div>
+      <button type="button" class="quest-card__button">達成して剥がす</button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

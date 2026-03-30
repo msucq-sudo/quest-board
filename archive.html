@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completed Quests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-archive">
+  <div class="page-shell">
+    <header class="topbar topbar--compact">
+      <div>
+        <p class="eyebrow">Personal Growth Guild</p>
+        <h1>Completed Archive</h1>
+      </div>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a class="nav-link" href="./index.html">クエストボード</a>
+        <a class="nav-link nav-link--current" href="./archive.html">達成済みページ</a>
+      </nav>
+    </header>
+
+    <section class="archive-hero">
+      <section class="player-panel" aria-labelledby="archive-player-panel-title">
+        <div class="player-panel__header">
+          <p class="panel-kicker">Adventurer Profile</p>
+          <h2 id="archive-player-panel-title">現在の到達点</h2>
+        </div>
+        <div class="player-panel__body">
+          <div class="avatar-frame">
+            <img id="avatar-image" alt="現在の称号に対応するアバター" class="avatar-frame__image">
+          </div>
+          <div class="player-stats">
+            <div class="stat-grid">
+              <article class="stat-card">
+                <span class="stat-card__label">Level</span>
+                <strong id="player-level" class="stat-card__value">1</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-card__label">Completed</span>
+                <strong id="completed-count" class="stat-card__value">0</strong>
+              </article>
+            </div>
+            <article class="title-card">
+              <span class="title-card__label">Current Title</span>
+              <strong id="current-title" class="title-card__value">見習い冒険者</strong>
+              <p id="next-title-hint" class="title-card__hint">次の称号まであと3件</p>
+            </article>
+            <div class="progress">
+              <div class="progress__meta">
+                <span>次のレベルまで</span>
+                <span id="progress-text">0 / 3 quests</span>
+              </div>
+              <div class="progress__track" aria-hidden="true">
+                <div id="progress-bar" class="progress__fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <main class="archive-layout">
+      <section class="panel panel--history-page" aria-labelledby="history-title">
+        <div class="panel__header">
+          <p class="panel-kicker">Completed Archive</p>
+          <h2 id="history-title">達成済みクエスト一覧</h2>
+        </div>
+        <div class="sharing-note sharing-note--archive">
+          <p class="sharing-note__title">保存のしくみ</p>
+          <p class="sharing-note__text">
+            この履歴は、今このブラウザに保存されている達成記録だけを表示しています。
+            別の端末や別ブラウザの記録とは共有されません。
+          </p>
+        </div>
+        <div id="completed-quests" class="history-list history-list--page" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="completed-quest-template">
+    <article class="history-card">
+      <div class="history-card__meta">
+        <span class="history-card__badge">Cleared</span>
+        <time class="history-card__date"></time>
+      </div>
+      <h3 class="history-card__title"></h3>
+      <p class="history-card__description"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
